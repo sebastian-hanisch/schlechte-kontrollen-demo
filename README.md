@@ -6,7 +6,7 @@ Viertes Stück der Linie **Kausale Diagramme und Adjustierung** in der „Konzep
 
 ## Kernfrage
 
-Eine Variable festzuhalten kann die Schätzung verbessern, verschlechtern oder nur ihre Genauigkeit ändern; es hängt davon ab, **wo sie im Diagramm sitzt**. Zehn feste Mini-Diagramme zeigen je eine Stellung: Confounder, Präzisionsvariable, Instrument (mit und ohne verborgene Störung), Mediator, Collider, M-Bias und die Nachfahren von Collider, Wirkung und Mediator. Wie groß ist der Fehler, wie ändert sich der Standardfehler, wie groß ist der M-Bias wirklich, und welche Faustregel hält?
+Eine Variable festzuhalten kann die Schätzung verbessern, verschlechtern oder nur ihre Genauigkeit ändern; es hängt davon ab, **wo sie im Diagramm sitzt**. Zehn feste Mini-Diagramme zeigen je eine Stellung: Confounder, Präzisionsvariable, Instrument (mit und ohne verborgene Störung), Mediator, Collider, M-Bias und die Nachfahren von Collider, Ergebnis und Mediator. Wie groß ist der Fehler, wie ändert sich der Standardfehler, wie groß ist der M-Bias wirklich, und welche Faustregel hält?
 
 ## Modell
 
@@ -30,8 +30,8 @@ Alle Zahlen stehen in `tests/test_claims.py`; Einstellung, wenn nicht anders gen
 | Standard-Stichprobe (Mediator, Seed 35) | Wahre Wirkung 0,86 (0,5 direkt + 0,6 · 0,6 über den Bestand). Ohne Kontrolle 0,92, mit dem Bestand 0,52; der Fehler im Grenzfall ist **−0,36**, das sind 42 % der Wirkung. | `test_default_sample_and_verdict` |
 | Wann hilft Festhalten? | Nur beim Confounder verschwindet die Verzerrung: Fehler +0,26 ohne, 0 mit. Alle anderen neun Stellungen sind beim Fehler neutral oder verschlechtern die Schätzung; die Präzisionsvariable macht sie genauer. | `test_population_table_of_the_ten_structures` |
 | Wie ändern Mediator und Collider die Schätzung? | Mediator: Koeffizient 0,86 (Gesamtwirkung) → 0,50 (nur der direkte Weg), Fehler 0 → −0,36. Collider: Fehler 0 → −0,40 (Koeffizient 0,50 → 0,10). Die Deckung des 95-%-Intervalls fällt von rund 95 % auf **0 %**. | `test_population_table_of_the_ten_structures`, `test_zoo_coverage` |
-| Wie ändert sich die Genauigkeit? | Präzisionsvariable: Standardfehler ×0,86, Instrument ohne Störung: ×1,17, Nachfahre der Wirkung: ×0,89; Fehler dabei 0 bzw. −0,13. Beim Nachfahren der Wirkung ist die Schätzung verzerrt und das Intervall deckt kaum noch, der kleinere Standardfehler ist dort kein Gewinn. | `test_standard_error_factors` |
-| Nachfahren | Nachfahre des Colliders −0,13, der Wirkung −0,13, des Mediators −0,10; Deckung 98 → 18 %, 96 → 6 %, 93 → 53 % (300 Wiederholungen; ohne Kontrolle sind nominal 95 % zu erwarten, die Abweichungen sind Zufall, mit Kontrolle liegen die Werte bei mehr Wiederholungen etwas höher). | `test_zoo_coverage` |
+| Wie ändert sich die Genauigkeit? | Präzisionsvariable: Standardfehler ×0,86, Instrument ohne Störung: ×1,17, Nachfahre des Ergebnisses: ×0,89; Fehler dabei 0 bzw. −0,13. Beim Nachfahren des Ergebnisses ist die Schätzung verzerrt und das Intervall deckt kaum noch, der kleinere Standardfehler ist dort kein Gewinn. | `test_standard_error_factors` |
+| Nachfahren | Nachfahre des Colliders −0,13, des Ergebnisses −0,13, des Mediators −0,10; Deckung 98 → 18 %, 96 → 6 %, 93 → 53 % (300 Wiederholungen; ohne Kontrolle sind nominal 95 % zu erwarten, die Abweichungen sind Zufall, mit Kontrolle liegen die Werte bei mehr Wiederholungen etwas höher). | `test_zoo_coverage` |
 | Wie groß ist der M-Bias? | Bei gleicher Kantenstärke **1 bis 36 %** des Confounding-Fehlers (s = 0,1 bis 0,9); bei s = 0,6 liegt er bei −0,06, die Deckung fällt von 94 auf 77 % (300 Wiederholungen, Zufallsschwankung von einigen Punkten). | `test_mbias_is_small`, `test_zoo_coverage` |
 | Schmetterling (Collider, der zugleich Confounder ist) | In 20 000 Ziehungen mit Kantenstärken ±0,1 bis ±0,9 liegt Kontrollieren in **92 %** näher an der Wahrheit; der Fehler ist im Median das 0,11fache, in 4,1 % mehr als das Doppelte. Das gilt für diese Verteilung der Kantenstärken; sind die Kanten in den Collider stark und die aus ihm heraus schwach, liegt Kontrollieren deutlich seltener näher. | `test_butterfly` |
 | Bias-Verstärkung | Instrument mit verborgener Störung: Fehler 0,21 ohne, 0,26 mit. Mit wachsender Stärke des Instruments (0 bis 1,8) ist der Fehler mit Kontrolle das 1,00 / 1,07 / 1,26 / 1,60 / 2,06 / **3,38**fache des Fehlers ohne Kontrolle: Der Fehler ohne sinkt von 0,26 auf 0,08, der mit Kontrolle bleibt bei 0,26. | `test_amplification` |
@@ -58,7 +58,7 @@ Die Zahlen gelten für diese erfundene Welt und für Zufallsdiagramme dieser Gen
 
 ## Tests
 
-Mini-Instanzen von Hand (Confounder, Mediator, Collider, M-Bias, Instrument mit Störung 1/3 → 1/2, Nachfahre der Wirkung 1 → 1/2, Standardfehler-Faktoren), Bias-Verstärkung gegen die geschlossene Form, Backdoor-Prüfung gegen die Graphenchirurgie (`networkx`) auf 200 Zufallsdiagrammen, Population gegen eine Stichprobe mit n = 200 000, Auswertung, jede README-Zahl in `test_claims.py`, AppTest (Presets, jede Struktur, Regler, Permalink, PDF), Footer und Laufzeit-Importe.
+Mini-Instanzen von Hand (Confounder, Mediator, Collider, M-Bias, Instrument mit Störung 1/3 → 1/2, Nachfahre des Ergebnisses 1 → 1/2, Standardfehler-Faktoren), Bias-Verstärkung gegen die geschlossene Form, Backdoor-Prüfung gegen die Graphenchirurgie (`networkx`) auf 200 Zufallsdiagrammen, Population gegen eine Stichprobe mit n = 200 000, Auswertung, jede README-Zahl in `test_claims.py`, AppTest (Presets, jede Struktur, Regler, Permalink, PDF), Footer und Laufzeit-Importe.
 
 ```bash
 python -m pytest tests -q

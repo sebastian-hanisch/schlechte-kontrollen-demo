@@ -63,7 +63,7 @@ STRUCTURES = {
         "Auch eine Folge des Colliders öffnet den Pfad, nur schwächer: Die Rückfragen tragen einen Teil der Information der Beschwerden.",
     ),
     "outcome_desc": Structure(
-        "outcome_desc", "Nachfahre der Wirkung (Y → D)", ("Faktor", "Servicegrad", "Bonus"),
+        "outcome_desc", "Nachfahre des Ergebnisses (Y → D)", ("Faktor", "Servicegrad", "Bonus"),
         ((0, 1, "tau"), (1, 2, "s")), 0, 1, 2, (), ((0.0, 1.0), (0.5, 1.0), (1.0, 1.0)),
         "Der Bonus hängt vom Servicegrad ab. Wer ihn festhält, hält den Servicegrad zum Teil fest und schwächt die geschätzte Wirkung ab.",
     ),
