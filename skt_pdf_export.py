@@ -25,8 +25,8 @@ def build_pdf(a: Analysis) -> bytes:
     pdf.set_font("Helvetica", "B", 15)
     pdf.cell(0, 9, _s("Schlechte Kontrollen: wo eine Variable im Diagramm sitzt"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
-    pdf.multi_cell(0, 5, _s(f"Struktur: {st_.label}. Kontrolle: {st_.nodes[st_.control]}. Kantenstaerke s = {de(s.s, 1)}, direkte Wirkung tau = {de(s.tau, 1)}, "
-                            f"n = {s.n}, Seed {s.seed}. Alles simuliert."), new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 5, _s(f"Struktur: {st_.label}. Kontrolle: {st_.nodes[st_.control]}. Kantenstärke s = {de(s.s, 1)}, direkte Wirkung tau = {de(s.tau, 1)}, "
+                            f"n = {s.n}, Zufalls-Seed {s.seed}. Alles simuliert."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
     lines = [
         f"Einordnung: {fx.kind}.",

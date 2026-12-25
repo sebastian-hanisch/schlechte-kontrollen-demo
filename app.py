@@ -208,14 +208,17 @@ st.dataframe([{"Stärke des Instruments": de(r["a"], 1), "Fehler ohne": signed(r
 st.subheader("🔬 Experiment 4: Welche Faustregel hält?")
 res4 = _rules()
 st.caption(f"{res4['cases']} zufällige Diagramme mit {C.RULES_NODES} Knoten und ein bis zwei unbeobachteten Vorfahren von x oder y. Gezählt wird, wie oft die Menge, die "
-           "die Regel liefert, die Wirkung trifft (Backdoor-Kriterium).")
+           "die Regel liefert, das Backdoor-Kriterium erfüllt (in der Tabelle: „gültig“).")
 st.plotly_chart(build_rules_chart(res4), width="stretch", key="rules_chart")
 verdict(verdict_rules(res4))
 st.dataframe([{"Regel": name, "gültig": f"{res4['counts'][(name, True)][1]} von {res4['counts'][(name, True)][0]}",
                "Anteil": f"{de(100 * res4['counts'][(name, True)][1] / max(res4['counts'][(name, True)][0], 1), 1)} %"} for name in RULE_NAMES],
              hide_index=True, width="stretch")
-st.caption("Das Disjunktivkriterium (VanderWeele und Shpitser) nimmt jede beobachtete Variable auf, die Faktor, Wirkung oder beide verursacht. Es ist hier nur "
-           "gültig, wo überhaupt eine gültige Menge unter den beobachteten Variablen existiert; seine Quelle ist aus dem Gedächtnis, nicht geprüft.")
+st.caption("Das Disjunktivkriterium (VanderWeele und Shpitser 2011) nimmt jede beobachtete Variable auf, die Faktor, Wirkung oder beide verursacht und kein "
+           "Nachfahre des Faktors ist. Nach Satz 1 der Arbeit erfüllt diese Menge das Kriterium, sobald irgendeine Menge beobachteter Nicht-Nachfahren des Faktors es erfüllt. "
+           "Erfüllt es keine, kann die Regel laut den Autoren mehr Verzerrung bringen als andere, weil sie auch Instrumente aufnimmt; das misst dieses Experiment nicht. "
+           "Das Backdoor-Kriterium ist hinreichend, nicht notwendig (Shpitser, VanderWeele und Robins 2010): Eine Menge mit einem Nachfahren des Faktors zählt hier "
+           "als ungültig, auch wenn sie im Einzelfall unverfälscht schätzt.")
 
 st.markdown("---")
 
@@ -230,7 +233,7 @@ st.markdown(
 | **Man kennt die Stellung** | Die Einordnung folgt aus dem Diagramm. Ist ein Pfeil falsch eingezeichnet, kann aus einer „guten“ Kontrolle eine schädliche werden. | Wie falsch darf das Diagramm sein? |
 | **Die Kontrolle ist fehlerfrei gemessen** | Die Demo misst jede Variable ohne Fehler. Ein verrauschter Confounder schließt die Hintertür nur zum Teil. | Sensitivität und Falsifikation |
 | **Es gibt eine gültige Menge** | In {no_valid_hint} von {res4['cases']} Diagrammen existiert unter den beobachteten Variablen keine; keine der Regeln findet dort eine. | Frontdoor, Instrumente |
-| **Alles ist linear** | Die Beträge sind exakte lineare Rechnung. Bei nichtlinearen Zusammenhängen bleiben die Stellungen gleich, die Größen nicht. | Doppelt robust und Double ML |
+| **Alles ist linear** | Die Beträge sind exakte lineare Rechnung; bei nichtlinearen Zusammenhängen ändern sich die Größen. Dass Kontrollen schaden können, hängt nicht an der Linearität (Cinelli, Forney und Pearl); beim Instrument mit verborgener Störung gibt es nichtlinear aber auch Fälle, in denen das Festhalten den Fehler verkleinert (Pearl 2010). | Doppelt robust und Double ML |
 | **Die Wahrheit ist die Gesamtwirkung** | Wer nur den direkten Weg wissen will, braucht den Mediator; die Einordnung „schadet“ gilt nur für die Gesamtwirkung. | Frontdoor |
 | **Mehr Genauigkeit ist ein Gewinn** | Standardfehler sind asymptotisch; bei kleinem n und starker Kollinearität weichen sie ab. | Welche Menge? |
 """
@@ -274,11 +277,14 @@ Collider: $Z \leftarrow x$ und $Z \leftarrow y$, Festhalten öffnet $x \leftrigh
 $b/(1-R^2)$, wobei $R^2$ der Anteil der Varianz von $x$ ist, den $I$ erklärt.
 
 **Disjunktivkriterium** (VanderWeele und Shpitser 2011). Die Demo nimmt jede beobachtete Variable auf, die $x$, $y$ oder beide verursacht und kein Nachfahre von $x$
-ist. Das Kriterium garantiert eine gültige Menge, wenn es überhaupt eine unter den beobachteten Variablen gibt.
+ist. Nach Satz 1 erfüllt diese Menge das Backdoor-Kriterium, wenn irgendeine Menge beobachteter Variablen aus der Zeit vor der Behandlung (hier: Nicht-Nachfahren
+von $x$) es erfüllt.
 
-**Literatur.** J. Pearl, *Causality*, 2009; I. Shpitser, T. VanderWeele, J. Robins, *On the validity of covariate adjustment*, UAI 2010; T. VanderWeele, I. Shpitser,
-*A new criterion for confounder selection*, Biometrics 67, 2011; J. Pearl, *On a class of bias-amplifying variables that endanger effect estimates*, UAI 2010; P. Ding und
-L. Miratrix, *To adjust or not to adjust?*, Journal of Causal Inference 3, 2015 (alle aus dem Gedächtnis, nicht geprüft).
+**Literatur.** J. Pearl, *Causal inference in statistics: An overview*, Statistics Surveys 3, 2009 (Diagramme, Backdoor-Kriterium); I. Shpitser, T. VanderWeele,
+J. Robins, *On the validity of covariate adjustment for estimating causal effects*, UAI 2010; T. VanderWeele, I. Shpitser, *A new criterion for confounder selection*,
+Biometrics 67, 2011 (gelesen in der freien Autorenfassung); J. Pearl, *On a class of bias-amplifying variables that endanger effect estimates*, UAI 2010;
+C. Cinelli, A. Forney, J. Pearl, *A crash course in good and bad controls*, Technischer Bericht R-493, 2022; P. Ding, L. Miratrix, *To adjust or not to adjust?
+Sensitivity analysis of M-bias and butterfly-bias*, Journal of Causal Inference 3, 2015 (gelesen in der arXiv-Fassung von 2014).
         """
     )
 

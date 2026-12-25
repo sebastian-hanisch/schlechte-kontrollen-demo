@@ -38,5 +38,5 @@ PRESET_HELP = {
     "Confounder (gut)": "Die Kontrolle ist gemeinsame Ursache von Faktor und Servicegrad: Sie festzuhalten schließt die Hintertür.",
     "Collider": "Die Kontrolle ist Folge von Faktor und Servicegrad: Sie festzuhalten öffnet einen Pfad, den es ohne sie nicht gab.",
     "M-Bias": "Die Kontrolle liegt vor der Behandlung und ist Folge zweier verborgener Ursachen: Sie festzuhalten verbindet sie, aber nur schwach.",
-    "Instrument verstärkt": "Eine Variable, die nur den Faktor bewegt, schadet nicht, solange nichts verborgen mitläuft; mit verborgener Störung verstärkt sie die Verzerrung.",
+    "Instrument verstärkt": "Eine Variable, die nur den Faktor bewegt, verzerrt nicht, solange nichts verborgen mitläuft; mit verborgener Störung verstärkt sie die Verzerrung.",
 }

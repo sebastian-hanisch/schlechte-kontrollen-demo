@@ -55,7 +55,7 @@ STRUCTURES = {
         "m_bias", "M-Bias (U1 → X, U1 → C, U2 → C, U2 → Y)", ("Lage", "Kundenmix", "Auslastung", "Faktor", "Servicegrad"),
         ((0, 2, "s"), (1, 2, "s"), (0, 3, "s"), (1, 4, "s"), (3, 4, "tau")), 3, 4, 2, (0, 1),
         ((0.0, 1.0), (1.0, 1.0), (0.5, 0.5), (0.0, 0.0), (1.0, 0.0)),
-        "Die Auslastung liegt vor der Behandlung, ist aber Folge zweier verborgener Ursachen. Wer sie festhält, verbindet diese und öffnet einen Pfad; die Verzerrung ist klein.",
+        "Die Auslastung liegt vor der Behandlung, ist aber Folge zweier verborgener Ursachen. Wer sie festhält, verbindet diese und öffnet einen Pfad; bei Kantenstärken s von 0,1 bis 0,9 ist der Fehler 1 bis 36 % so groß wie beim Confounder mit demselben s.",
     ),
     "collider_desc": Structure(
         "collider_desc", "Nachfahre des Colliders (C → D)", ("Faktor", "Servicegrad", "Beschwerden", "Rückfragen"),
